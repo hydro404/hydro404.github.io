@@ -3,52 +3,43 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import AwardRow from '../components/AwardRow.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import TechBadges from '../components/TechBadges.astro';
+import GithubContributions from '../components/GithubContributions.astro';
+import Icon from '../components/Icon.astro';
 import { highlights, personal } from '../data/achievements';
 import { education, engineeringExperience, featuredProjects, otherExperience, profile, projects, startupExperience } from '../data/portfolio';
-import type { Experience } from '../data/portfolio';
 import { homeStack, toolkit } from '../data/technologies';
 
 const featured = featuredProjects.flatMap((slug) => projects.filter((project) => project.slug === slug));
 const toolCount = toolkit.reduce((count, group) => count + group.items.length, 0);
-const roleCount = engineeringExperience.length + startupExperience.length + otherExperience.length;
 const topResults = [...personal, ...highlights.slice(0, 1)];
 const currentRoles = [...engineeringExperience, ...startupExperience, ...otherExperience].filter((item) => item.current);
+const currentCompany = engineeringExperience.find((item) => item.current);
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
-
-// The career chart: every software role is a bar on one time axis, measured in months.
-const month = (value: string) => {
-  const [year, number] = value.split('-').map(Number);
-  return year * 12 + (number - 1);
-};
-const today = new Date();
-// Only software roles go on the chart, and each of them has a start month.
-const charted = engineeringExperience.filter((item): item is Experience & { start: string } => Boolean(item.start));
-const chartStart = Math.min(...charted.map((item) => month(item.start))) - 1;
-const chartEnd = today.getFullYear() * 12 + today.getMonth() + 1;
-const place = (value: number) => ((value - chartStart) / (chartEnd - chartStart)) * 100;
-const bars = charted.map((item) => {
-  const left = place(month(item.start));
-  // A role runs to the end of its last month, or to today while it is current.
-  const right = item.end ? place(month(item.end) + 1) : 100;
-  return { item, left, width: right - left };
-});
-const ticks: { label: string; left: number }[] = [];
-for (let year = Math.ceil(chartStart / 12); year * 12 < chartEnd; year++) {
-  ticks.push({ label: String(year), left: place(year * 12) });
-}
 ---
 <SiteLayout title="Home">
   <section class="section about" aria-label="Summary">
-    <p class="lead">I’ve been building software since 2022: client websites, interfaces for a fintech startup, a university feedback system, and tools that automate day-to-day operations. Since 2024 I’ve built SaaS applications across the stack at XS Enterprises.</p>
-    <p class="about-more">I also spent a year in IT support, looking after a hotel’s network, VoIP phones, and IP cameras, which gave me hands-on networking experience.</p>
+    <p class="lead">Since 2022, I’ve built SaaS products, fintech and university systems, and automation tools.</p>
+    <p class="tagline">{profile.tagline}</p>
     <!-- Small screens only: the sidebar that normally holds these links is behind the menu. -->
     <div class="hero-actions about-actions">
-      <a class="button" href={profile.calendly} target="_blank" rel="noopener noreferrer">Schedule a meeting <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
+      <a class="button" href={profile.calendly} target="_blank" rel="noopener noreferrer"><Icon name="calendar" />Schedule a meeting <span class="visually-hidden">(opens in a new tab)</span></a>
       <ul class="link-row">
-        <li><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
-        <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
-        <li><a href={profile.resume} download>Download résumé</a></li>
+        <li><a href={`mailto:${profile.email}`}><Icon name="mail" />{profile.email}</a></li>
+        <li><a href={profile.github} target="_blank" rel="noopener noreferrer"><Icon name="github" />GitHub</a></li>
+        <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" />LinkedIn</a></li>
+        <li><a href={profile.resume} download><Icon name="download" />Download résumé</a></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="section proof-section" aria-label="Experience and project figures">
+    {currentCompany && <div class="proof-company">
+      <img src="/images/xs-enterprises-mark.webp" alt="" width="160" height="160" loading="lazy" decoding="async" />
+      <div><strong>{currentCompany.organization}</strong><span>Current company · Based in {currentCompany.headquarters}</span></div>
+    </div>}
+    <div class="proof-figures">
+      <div><strong>4+</strong><span>Years of experience</span></div>
+      <div><strong>{projects.length}+</strong><span>Projects built</span></div>
     </div>
   </section>
 
@@ -93,35 +84,19 @@ for (let year = Math.ceil(chartStart / 12); year * 12 < chartEnd; year++) {
   </section>
 
   <section class="section" aria-labelledby="career-heading">
-    <h2 class="section-title" id="career-heading">Career so far</h2>
-    <div class="career" data-summary="career">
-      <div class="career-axis" aria-hidden="true">
-        <span></span>
-        <span class="career-years">
-          {/* A year that starts close to the right edge would run into "Now", so only its line is drawn. */}
-          {ticks.filter((tick) => tick.left < 80).map((tick) => <span style={`left: ${tick.left.toFixed(2)}%`}>{tick.label}</span>)}
-          <span class="career-now">Now</span>
-        </span>
-      </div>
-      <ol class="career-rows">
-        {bars.map(({ item, left, width }) => (
-          <li>
-            <div>
-              <span class="career-role">
-                <strong>{item.roles[0].title}</strong>
-                {item.current && <span class="badge badge-solid">Now</span>}
-              </span>
-              <span class="career-org">{item.organization}, {item.period}</span>
-            </div>
-            <span class="career-track" aria-hidden="true">
-              {ticks.map((tick) => <span class="career-tick" style={`left: ${tick.left.toFixed(2)}%`}></span>)}
-              <span class:list={['career-bar', { 'is-current': item.current }]} style={`left: ${left.toFixed(2)}%; width: ${width.toFixed(2)}%`}></span>
-            </span>
-          </li>
-        ))}
-      </ol>
+    <div class="career-heading">
+      <h2 class="section-title" id="career-heading">Career so far</h2>
+      <a href="/experience/">Full history <span aria-hidden="true">→</span></a>
     </div>
-    <a class="more-link" href="/experience/">Read what I did in all {roleCount} roles</a>
+    <ol class="career-list" data-summary="career">
+      {engineeringExperience.map((item) => (
+        <li>
+          <span class="career-year">{item.roles[0].period.match(/\d{4}/)?.[0] ?? item.start?.slice(0, 4)}</span>
+          <strong class="career-title">{item.roles[0].title}</strong>
+          <span class="career-company">{item.organization}</span>
+        </li>
+      ))}
+    </ol>
   </section>
 
   <section class="section" aria-labelledby="work-heading" data-project-slugs={projects.map((project) => project.slug).join(' ')}>
@@ -139,4 +114,6 @@ for (let year = Math.ceil(chartStart / 12); year * 12 < chartEnd; year++) {
     </ul>
     <a class="more-link" href="/achievements/">See every result, with photos</a>
   </section>
+
+  <GithubContributions />
 </SiteLayout>

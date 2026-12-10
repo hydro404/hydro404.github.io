@@ -11,30 +11,46 @@ const { item } = Astro.props;
 const photos = await Promise.all(item.photos.map(async (photo) => {
   const width = Math.min(1600, photo.src.width);
   const full = await getImage({ src: photo.src, width, format: 'webp' });
-  return { ...photo, full: full.src, width, height: Math.round((photo.src.height * width) / photo.src.width) };
+  return { ...photo, full: full.src, width, height: Math.round((photo.src.height * width) / photo.src.width), ratio: photo.src.width / photo.src.height };
 }));
+// One photo sits beside the text. Several run in one row above it: each grows by its own
+// shape, so they share one height and fill the width without being cropped.
+const wide = photos.length > 1;
+const total = photos.reduce((sum, photo) => sum + photo.ratio, 0);
+const sizes = (ratio: number) => wide
+  ? `(max-width: 600px) ${Math.round((ratio / total) * 100)}vw, ${Math.round((ratio / total) * 760)}px`
+  : '(max-width: 600px) 100vw, 260px';
+// "1st place, Regional Science and Technology Fair": the placing is bold, the rest is not.
+const results = item.results.map((result) => {
+  const comma = result.indexOf(', ');
+  return comma === -1 ? { placing: result, rest: '' } : { placing: result.slice(0, comma), rest: result.slice(comma) };
+});
 ---
 
-<li class="achievement">
+<li class:list={['achievement', { 'is-wide': wide }]}>
   <div class="achievement-photos">
     {photos.map((photo) => (
-      <a class="achievement-photo" href={photo.full} data-lightbox data-caption={item.title} data-width={photo.width} data-height={photo.height}>
-        <Image src={photo.src} alt={photo.alt} width={720} widths={[360, 720]} sizes="(max-width: 600px) 100vw, 280px" />
+      <a class="achievement-photo" style={wide ? `flex-grow: ${photo.ratio}` : undefined} href={photo.full} data-lightbox data-caption={item.title} data-width={photo.width} data-height={photo.height}>
+        <Image src={photo.src} alt={photo.alt} width={960} widths={[360, 720, 960]} sizes={sizes(photo.ratio)} />
         <span class="visually-hidden">(view full size)</span>
       </a>
     ))}
   </div>
   <div class="achievement-copy">
-    <h3>{item.title}</h3>
-    <p class="muted achievement-event">{item.event}</p>
-    <ul class="achievement-results">
-      {item.results.map((result) => <li>{result}</li>)}
-    </ul>
+    <div class="achievement-head">
+      <h3>{item.title}</h3>
+      <p class="muted achievement-event">{item.event}</p>
+    </div>
+    <div class="achievement-body">
+      <ul class="achievement-results">
+        {results.map(({ placing, rest }) => <li><strong>{placing}</strong>{rest}</li>)}
+      </ul>
+      {item.summary && <p class="achievement-summary">{item.summary}</p>}
+      {item.story?.map((paragraph) => <p class="achievement-summary">{paragraph}</p>)}
+    </div>
     <p class="badge-row achievement-role">
       <span class="badge"><span class="visually-hidden">Role: </span>{item.role}</span>
       <span class="badge badge-outline">{item.date}</span>
     </p>
-    {item.summary && <p class="achievement-summary">{item.summary}</p>}
-    {item.story?.map((paragraph) => <p class="achievement-summary">{paragraph}</p>)}
   </div>
 </li>

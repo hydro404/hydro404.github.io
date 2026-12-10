@@ -1,0 +1,160 @@
+<!doctype html>
+<!--
+  Résumé in the Harvard format, without a photo. Facts come from src/data/portfolio.ts,
+  src/data/achievements.ts, and the earlier public/Grado_Resume.pdf.
+
+  Fill each highlighted [placeholder], or delete its line, then render the PDF:
+    "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --no-pdf-header-footer --print-to-pdf="C:\Users\Admin\Documents\GitHub\hydro404.github.io\resume\Grado_Resume.pdf" "file:///C:/Users/Admin/Documents/GitHub/hydro404.github.io/resume/resume.html"
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Luis Anthony N. Grado — Résumé</title>
+<style>
+  @page { size: Letter; margin: 0.5in 0.6in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #000; font-family: 'Times New Roman', Times, serif; font-size: 10.5pt; line-height: 1.22; }
+  .page { max-width: 7.3in; margin: 0 auto; }
+  h1 { margin: 0; text-align: center; font-size: 17pt; font-weight: bold; letter-spacing: .02em; }
+  .contact { margin: 3px 0 0; text-align: center; font-size: 10pt; }
+  h2 { margin: 11px 0 5px; padding-bottom: 1px; border-bottom: 1px solid #000; text-align: center; font-size: 10.5pt; font-weight: bold; letter-spacing: .08em; text-transform: uppercase; }
+  .entry { margin-top: 6px; break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; gap: 16px; }
+  .org { font-weight: bold; }
+  .title { font-style: italic; }
+  ul { margin: 1px 0 0; padding-left: 16px; }
+  li { margin: 1px 0; }
+  p { margin: 1px 0 0; }
+  .label { font-weight: bold; }
+  /* Placeholders stand out on screen and in print until they are filled. */
+  .ph { background: #fff3a6; }
+  a { color: inherit; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>LUIS ANTHONY N. GRADO</h1>
+  <p class="contact"><span class="ph">[City, Province]</span>, Philippines &nbsp;•&nbsp; +63 992 492 0752 &nbsp;•&nbsp; luisanthonygrado@gmail.com</p>
+  <p class="contact">hydro404.github.io &nbsp;•&nbsp; linkedin.com/in/luis-anthony-grado &nbsp;•&nbsp; github.com/hydro404</p>
+
+  <h2>Education</h2>
+  <div class="entry">
+    <div class="row"><span class="org">Bicol University</span><span>Legazpi City, Albay</span></div>
+    <div class="row"><span>Bachelor of Science in Information Technology, <i>Cum Laude</i></span><span>2020 – <span class="ph">[Month]</span> 2024</span></div>
+    <ul>
+      <li>DOST Junior Level Science Scholarship (JLSS) scholar. GPA: <span class="ph">[GPA]</span></li>
+      <li>Capstone: PASUBLI, a web application. Led the development team and built the JavaScript front end on a Node.js back end.</li>
+      <li>Relevant coursework: <span class="ph">[Course], [Course], [Course], [Course]</span></li>
+    </ul>
+  </div>
+
+  <h2>Experience</h2>
+  <div class="entry">
+    <div class="row"><span class="org">XS Enterprises LLC</span><span>Remote</span></div>
+    <div class="row"><span class="title">Full Stack Software Engineer (part-time)</span><span>Jul 2025 – Present</span></div>
+    <div class="row"><span class="title">Associate Software Engineer (full-time)</span><span>Oct 2024 – Jun 2025</span></div>
+    <ul>
+      <li>Build SaaS applications across the stack with Laravel, PHP, JavaScript, and Bootstrap, from the database and back-end logic through to the interface.</li>
+      <li>Reworked page designs to make the web platforms clearer and easier to use.</li>
+      <li>Promoted from Associate to Full Stack Software Engineer in July 2025; work remotely alongside other developers.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><span class="org">hydroBot</span><span>Philippines</span></div>
+    <div class="row"><span class="title">Founder</span><span>Nov 2026 – Present</span></div>
+    <ul>
+      <li>Design, build, and sell competition robots, mainly for RoboHockey, to schools, students, and fellow competitors.</li>
+      <li>Designed Striker, a robot with a 3D-printed chassis, 980 rpm rear-wheel drive, and weighted arms that keep playing when flipped; design parts in Onshape, Autodesk Fusion, and Tinkercad.</li>
+      <li>Built the product website, hydrobot.shop, with Three.js and Vite, including an interactive 3D model and colour picker.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><span class="org">Camalig National High School, Department of Education</span><span>Camalig, Albay</span></div>
+    <div class="row"><span class="title">Special Science Teacher I</span><span>Jul 2025 – Present</span></div>
+    <ul>
+      <li>Teach senior high school and coach the school’s research and robotics teams; serving return of service as a DOST JLSS scholar.</li>
+      <li>Coached a team to a Robo Z Philippine Robotics Innovation Cup championship (2026), and coached or sponsored student research that won 1st place in Mathematics and Computational Science at the Division Science and Technology Fair in 2025 and 2026.</li>
+      <li>Built PixWord Adventure, an offline Android vocabulary game for Grade 12 students, with React Native and Expo.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><span class="org">SC DigitalDynamo S.R.L.</span><span>Remote</span></div>
+    <div class="row"><span class="title">Software Developer / Virtual Assistant</span><span>Dec 2023 – Feb 2025</span></div>
+    <ul>
+      <li>Built custom software tools that automated the employer’s daily operational tasks and managed the automation of the company’s social media accounts.</li>
+      <li>Handled schedules, data entry, and customer communications; moved from full-time to part-time in October 2024.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><span class="org">Quarta</span><span><span class="ph">[City, Province]</span></span></div>
+    <div class="row"><span class="title">Frontend Web Developer (part-time)</span><span>May 2023 – Jul 2024</span></div>
+    <ul>
+      <li>Built web interfaces for a banking fintech startup based at Bicol University.</li>
+      <li>Designed and developed the front end of the BU E-Receipt System, which helps college student organizations track students’ payments.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><span class="org">Bicol University ICT Office</span><span>Legazpi City, Albay</span></div>
+    <div class="row"><span class="title">Frontend Developer Intern</span><span>Feb 2024 – May 2024</span></div>
+    <ul>
+      <li>Front-end developer for the Clientele Satisfaction Measurement system, which the university uses to assess its services; live at survey.bicol-u.edu.ph.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><span class="org">Wyndale Hotel</span><span>Camalig, Albay</span></div>
+    <div class="row"><span class="title">IT Support Technician (part-time)</span><span>May 2023 – May 2024</span></div>
+    <ul>
+      <li>Kept the hotel’s LAN and WAN, VoIP phones, IP cameras, and Wi-Fi access points running, resolving faults quickly to limit downtime.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><span class="org">Upwork</span><span>Remote</span></div>
+    <div class="row"><span class="title">Freelance Frontend Developer</span><span>Feb 2022 – Mar 2022</span></div>
+    <ul>
+      <li>Turned a client’s Adobe XD design into a working single-page website with HTML, CSS, Bootstrap, and JavaScript.</li>
+    </ul>
+  </div>
+
+  <h2>Projects</h2>
+  <div class="entry">
+    <div class="row"><span><span class="org">TechPrep</span> — offline Android reviewer for TESDA CSS NC II</span><span>React Native, Expo, TypeScript</span></div>
+    <ul><li>Five lessons, 100 quiz questions, ten simulated shop missions with safety stops, and a timed mock exam; progress saved in SQLite, with no internet permission.</li></ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span><span class="org">BrownoutBaga</span> — brownout schedule tracker for Albay</span><span>Laravel, Vue, n8n</span></div>
+    <ul><li>Turns the electric cooperative’s Facebook announcements into a searchable calendar, down to the barangay, through an n8n automation.</li></ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span><span class="org">SMART-R</span> — relief-routing web application</span><span>Node.js, Express, Leaflet</span></div>
+    <ul><li>Maps the flood-aware relief routes found by a student research team’s Python model, with segment distances, deliveries against demand, and Project NOAH flood layers.</li></ul>
+  </div>
+
+  <h2>Awards &amp; Activities</h2>
+  <div class="entry">
+    <div class="row"><span><span class="org">HackForGov 2 Cyber Challenge</span> (DICT and CERT-PH), Champion, Bicol regional round</span><span>Sep 2023</span></div>
+    <ul><li>Placed first of 10 teams as Team Initiatex and represented Bicol at the national capture-the-flag finals in Manila.</li></ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span><span class="org">Robo Z: Philippine Robotics Innovation Cup</span>, 2nd place, Z-Puck Tri-Bot Hockey, Mentors’ Edition</span><span>Oct 2026</span></div>
+  </div>
+
+  <h2>Skills &amp; Interests</h2>
+  <p><span class="label">Languages:</span> TypeScript, JavaScript, PHP, Python, Java, VB.NET</p>
+  <p><span class="label">Frameworks:</span> Laravel, Node.js, React, React Native, Expo, Vue, Next.js, Astro, Bootstrap, Tailwind CSS</p>
+  <p><span class="label">Databases &amp; cloud:</span> MySQL, PostgreSQL, SQLite, AWS, Microsoft Azure, Google Cloud, Docker, Nginx, Apache, Linux, Git and GitHub</p>
+  <p><span class="label">Automation &amp; 3D design:</span> n8n, Three.js, Onshape, Autodesk Fusion, Tinkercad</p>
+  <p><span class="label">Certifications:</span> <span class="ph">[Certification, Issuer, Year]</span></p>
+  <p><span class="label">Spoken languages:</span> <span class="ph">[Language (proficiency), Language (proficiency)]</span></p>
+  <p><span class="label">Interests:</span> Competitive robotics, 3D printing, cybersecurity capture-the-flag, <span class="ph">[Interest]</span></p>
+
+</div>
+</body>
+</html>

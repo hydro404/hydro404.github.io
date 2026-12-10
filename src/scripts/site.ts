@@ -49,20 +49,38 @@ function initTheme(signal: AbortSignal) {
   for (const button of buttons) {
     button.addEventListener('click', () => {
       const choice = button.dataset.themeSet ?? 'auto';
-      try {
-        if (choice === 'auto') localStorage.removeItem('theme');
-        else localStorage.setItem('theme', choice);
-      } catch {
-        // Storage can be blocked. The choice then lasts until the page is reloaded.
-        document.documentElement.dataset.theme = choice === 'auto'
-          ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-          : choice;
-        document.documentElement.dataset.themeChoice = choice;
+      const root = document.documentElement;
+      const nextTheme = choice === 'auto'
+        ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        : choice;
+      const apply = () => {
+        try {
+          if (choice === 'auto') localStorage.removeItem('theme');
+          else localStorage.setItem('theme', choice);
+          (window as Window & { __applyTheme?: () => void }).__applyTheme?.();
+        } catch {
+          // Storage can be blocked. The choice then lasts until the page is reloaded.
+          root.dataset.theme = nextTheme;
+          root.dataset.themeChoice = choice;
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', nextTheme === 'dark' ? '#000000' : '#ffffff');
+        }
         sync();
+      };
+      if (root.dataset.theme === nextTheme || prefersReducedMotion()) {
+        apply();
         return;
       }
-      (window as Window & { __applyTheme?: () => void }).__applyTheme?.();
-      sync();
+      if (document.startViewTransition) {
+        root.classList.add('is-theme-transition');
+        const transition = document.startViewTransition(apply);
+        const cleanUp = () => root.classList.remove('is-theme-transition');
+        transition.finished.then(cleanUp, cleanUp);
+        transition.ready.catch(() => {});
+      } else {
+        root.classList.add('is-theme-fallback');
+        apply();
+        window.setTimeout(() => root.classList.remove('is-theme-fallback'), 320);
+      }
     }, { signal });
   }
 }

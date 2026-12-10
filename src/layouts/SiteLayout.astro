@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import VerifiedMark from '../components/VerifiedMark.astro';
+import Icon from '../components/Icon.astro';
 import { profile } from '../data/portfolio';
 
 interface Props { title: string; description?: string; noindex?: boolean }
@@ -9,12 +10,13 @@ const { title, description = 'Luis Anthony Grado is a Full-Stack Software Engine
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const isHome = Astro.url.pathname === '/';
 // One page per link. The homepage is the summary; the name in the sidebar leads back to it.
+const [emailUser, emailHost] = profile.email.split('@');
 const nav = [
-  { href: '/experience/', label: 'Experience' },
-  { href: '/projects/', label: 'Projects' },
-  { href: '/tech-stack/', label: 'Tech stack' },
-  { href: '/achievements/', label: 'Achievements' },
-];
+  { href: '/experience/', label: 'Experience', icon: 'briefcase' },
+  { href: '/projects/', label: 'Projects', icon: 'grid' },
+  { href: '/tech-stack/', label: 'Tech stack', icon: 'layers' },
+  { href: '/achievements/', label: 'Achievements', icon: 'trophy' },
+] as const;
 const fullTitle = title === 'Home' ? `${profile.name} — Full-Stack Software Engineer` : `${title} — ${profile.name}`;
 ---
 <!doctype html>
@@ -81,12 +83,11 @@ const fullTitle = title === 'Home' ? `${profile.name} — Full-Stack Software En
             ? <h1 class="identity-name" id="profile-name"><span>{profile.name}</span><VerifiedMark /></h1>
             : <p class="identity-name"><a class="wordmark" href="/" aria-label={`${profile.name}, home`}>{profile.name}</a><VerifiedMark /></p>}
           <p class="identity-role">{profile.role}</p>
-          <p class="identity-tagline">{profile.tagline}</p>
         </div>
         <nav class="site-nav" id="site-nav" aria-label="Main navigation">
           <div class="nav-links">
             <span class="nav-marker" aria-hidden="true"></span>
-            {nav.map(({ href, label }) => <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+            {nav.map(({ href, label, icon }) => <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}><Icon name={icon} /><span>{label}</span></a>)}
           </div>
           <div class="nav-foot">
             <div class="theme-switch" role="group" aria-label="Appearance" hidden>
@@ -94,13 +95,14 @@ const fullTitle = title === 'Home' ? `${profile.name} — Full-Stack Software En
               <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
               <button type="button" data-theme-set="auto" aria-pressed="false">Auto</button>
             </div>
-            <a class="button" href={profile.calendly} target="_blank" rel="noopener noreferrer">Schedule a meeting <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
+            <a class="button" href={profile.calendly} target="_blank" rel="noopener noreferrer"><Icon name="calendar" />Schedule a meeting <span class="visually-hidden">(opens in a new tab)</span></a>
             <ul class="side-links">
-              <li><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
-              <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
-              <li><a href={profile.resume} download>Download résumé</a></li>
+              <li><a href={`mailto:${profile.email}`}><Icon name="mail" /><span>{emailUser}@<wbr />{emailHost}</span></a></li>
+              <li><a href={profile.github} target="_blank" rel="noopener noreferrer"><Icon name="github" />GitHub</a></li>
+              <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" />LinkedIn</a></li>
+              <li><a href={profile.resume} download><Icon name="download" />Download résumé</a></li>
             </ul>
-            <p class="side-location">Based in the Philippines</p>
+            <p class="side-location"><Icon name="mapPin" />Based in the Philippines</p>
           </div>
         </nav>
       </header>
@@ -110,6 +112,7 @@ const fullTitle = title === 'Home' ? `${profile.name} — Full-Stack Software En
           <h2 class="section-title">Let’s talk</h2>
           <p class="footer-statement">Good software starts with a conversation. Reach out about an engineering role, a project idea, or a question.</p>
           <ul class="link-row">
+            <li><a href={`mailto:${profile.email}`}>{emailUser}@<wbr />{emailHost}</a></li>
             <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a></li>
             <li><a href={profile.calendly} target="_blank" rel="noopener noreferrer">Schedule a meeting <span aria-hidden="true">↗</span></a></li>
           </ul>

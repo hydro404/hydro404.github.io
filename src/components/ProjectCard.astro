@@ -1,6 +1,7 @@
 ---
 import type { Project } from '../data/portfolio';
 import TechBadges from './TechBadges.astro';
+import Icon from './Icon.astro';
 
 interface Props {
   project: Project;
@@ -33,7 +34,9 @@ const dialog = preview ? {} : { 'data-project-open': project.slug, 'aria-haspopu
   <div class="project-card-head">
     <Heading class="project-card-title">{project.title}</Heading>
     <span class="badge badge-outline">{project.category}</span>
+    <Icon name="arrowUpRight" class="project-open-icon" />
   </div>
   <p>{project.summary}</p>
+  {project.siteVisits && <p class="project-visits"><strong>{project.siteVisits.toLocaleString('en-US')}</strong> site visits</p>}
   <TechBadges technologies={project.technologies} class="project-technologies" />
 </a>

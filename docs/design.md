@@ -28,26 +28,27 @@ The look follows a Mac settings window: a sidebar pinned to the left edge, and c
 
 ```
 +------------------+--------------------------------------------+
-| (portrait)       |  Two-sentence introduction                 |
+| (portrait)       |  Short introduction and tagline            |
 | Luis Anthony     |                                            |
-| Grado            |  At a glance                               |
+| Grado            |  XS Enterprises   4+ yrs   12+ projects   |
+|                  |  At a glance                               |
 | Full-Stack ...   |  [ Now        role, employer, badges     ] |
 |                  |  [ Also       ...                        ] |
 |  Experience      |  [ Works with tools                      ] |
 |  Projects        |  [ Education  degree, honors             ] |
 |  Tech stack      |                                            |
 |  Achievements    |  Career so far                             |
-|                  |  [ role          2022  2023  2024  Now   ] |
-| [Light Dark Auto]|  [ role                      ======      ] |
+|                  |  2025  Full Stack Engineer   XS Enterprises|
+| [Light Dark Auto]|  2024  Frontend Intern       Bicol U.      |
 | (Schedule)       |                                            |
 | GitHub LinkedIn  |  Recent projects      Recognition          |
 +------------------+--------------------------------------------+
 ```
 
 - **Sidebar:** portrait, name, role, one link per page, the appearance switch, and contact links. A rounded highlight rests on the current page's link. The name leads back to the homepage, which has no link of its own.
-- **Homepage:** a summary. A two-sentence introduction, an "At a glance" panel set out like a spec sheet, a chart with one bar per software role on a shared time axis, two recent projects, and the top results. Each part links to its full page. The chart is the homepage's one distinctive element; keep the rest quiet.
+- **Homepage:** a summary. A short introduction, the current employer and figures, an "At a glance" panel, one dated row per software role, recent projects, recognition, and GitHub contributions. The career heading links to the full Experience page.
 - **Experience, Projects, Tech stack, Achievements:** one page each.
-- **Grouped panels:** the "At a glance" rows, the career chart, the tech stack, results, and education sit in rounded panels with hairlines between rows. The experience timeline and project photos sit directly on the page.
+- **Grouped panels:** the "At a glance" rows, tech stack, results, and education sit in rounded panels with hairlines between rows. The career list, experience timeline, and project photos sit directly on the page.
 - **Badges:** small pills carry short facts such as employment type, place, role, category, and tools. Do not use them for sentences.
 - **Below 960px:** the sidebar becomes a fixed top bar with a full-screen menu. On the homepage the portrait, name, and role open the page.
 
@@ -59,12 +60,12 @@ Projects have no pages of their own. On the Projects page a card opens a dialog 
 
 ## Motion
 
-Astro's `ClientRouter` handles route changes without a page reload. The sidebar holds still while the page fades through the background colour, and the sidebar highlight slides from the old page's link to the new one. On small screens the menu opens as a full-screen panel: it fades in while its links slide up one after another, and the page behind is held still. The first block rises 12px into place, sections below the fold fade in the first time they are reached, and the dot beside a current role sends out a slow ring. Animate only opacity and transform, keep durations under about 600ms, and do not hide content that is already on screen. Nothing is hidden without JavaScript, and `prefers-reduced-motion` turns the motion off.
+Astro's `ClientRouter` handles route changes without a page reload. The sidebar holds still while the page fades through the background colour, and the sidebar highlight slides from the old page's link to the new one. Changing the appearance setting crossfades the page between light and dark. On small screens the menu opens as a full-screen panel: it fades in while its links slide up one after another, and the page behind is held still. The first block rises 12px into place, sections below the fold fade in the first time they are reached, and the dot beside a current role sends out a slow ring. Keep durations under about 600ms, and do not hide content that is already on screen. Nothing is hidden without JavaScript, and `prefers-reduced-motion` turns the motion off.
 
 Page behaviour lives in `src/scripts/site.ts`, because bundled scripts run once and the router replaces the body on each navigation. Set up new behaviour from `initPage()` rather than in a page-level script.
 
 ## Achievements
 
-My own results come first, as rows without photos. Each coached entry puts one photo beside the event, the result, my role, and at most two sentences. Photos are shown whole, never cropped, because several have the result printed on them. A photo opens full screen in a viewer that grows out of the thumbnail; the arrow keys step through every photo on the page. Text does not name students. Newest results come first, research before robotics.
+My own results come first, then the coached ones. An entry has one photo beside the title, the event, the results, at most two sentences, and last the role and date badges. An entry with several photos shows them in one full-width row at equal height, with the text below on the same two columns. In a result, the placing is bold and the rest is not. Photos are shown whole, never cropped, because several have the result printed on them. A photo opens full screen in a viewer that grows out of the thumbnail; the arrow keys step through every photo on the page. Text does not name students. Newest results come first, research before robotics.
 
 The site uses the existing portrait, real project images, and real event photos instead of decorative illustration. This keeps the portfolio personal and presents evidence of work.

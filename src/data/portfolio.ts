@@ -6,8 +6,9 @@ export const profile = {
   name: 'Luis Anthony Grado',
   shortName: 'Luis Anthony',
   role: 'Full-Stack Software Engineer',
-  tagline: 'I build SaaS products, business systems, and automation. Off the clock, I build and compete with robots.',
+  tagline: 'Off the clock, I build and compete with robots.',
   location: 'Philippines',
+  email: 'luisanthonygrado@gmail.com',
   github: 'https://github.com/hydro404',
   linkedin: 'https://www.linkedin.com/in/luis-anthony-grado/',
   calendly: 'https://calendly.com/luisanthonygrado/30min',
@@ -28,6 +29,7 @@ export interface Project {
   imageAlt: string;
   contribution: string[];
   liveUrl?: string;
+  siteVisits?: number;
 }
 
 /** Slugs of the projects shown on the homepage, in order. */
@@ -68,6 +70,78 @@ export const projects: Project[] = [
       'Automated the flow from the cooperative’s Facebook announcements to calendar entries with n8n.',
     ],
     liveUrl: 'https://brownoutbaga.online',
+    siteVisits: 954,
+  },
+  {
+    slug: 'hydro-pin',
+    title: 'Hydro-PIN',
+    category: 'Web application',
+    summary: 'A flood map for Camalig, Albay. Drop a pin, choose the rainfall and how long it lasts, and it estimates how deep the water gets. 1st place at the Regional Science and Technology Fair.',
+    role: 'Developer',
+    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    image: '/images/projects/hydro-pin.webp',
+    imageWidth: 1408,
+    imageHeight: 704,
+    imageAlt: 'The Hydro-PIN explorer: a pin on a map of Camalig beside a predicted water level of at least 0.42 metres after 24 hours of torrential rain',
+    contribution: [
+      'Built the app for Hydro-PIN, a student research project I advised. It won 1st place at the Division Science and Technology Fair, then 1st place at the Regional Science and Technology Fair.',
+      'Put the research model’s estimates for 40 rainfall scenarios on an interactive MapLibre map, with the water level drawn against a person’s height and a timeline of how it rises.',
+      'Made it work without a signal, as an installable web app and an Android app, by running the same model and SQLite database on the phone.',
+    ],
+    liveUrl: 'https://hydro-pin.vercel.app/',
+  },
+  {
+    slug: 'techprep',
+    title: 'TechPrep',
+    category: 'Android app',
+    summary: 'An offline Android reviewer for the TESDA Computer Systems Servicing NC II assessment, with lessons, quizzes, simulated shop missions, and a timed mock exam. It needs no internet and no sign-in.',
+    role: 'Developer',
+    technologies: ['React Native', 'Expo', 'TypeScript'],
+    image: '/images/projects/techprep.webp',
+    imageWidth: 1408,
+    imageHeight: 704,
+    imageAlt: 'The TechPrep download page: the headline Master TESDA CSS NC II anywhere, completely offline, beside the app’s home screen on a phone',
+    contribution: [
+      'Built the app with React Native and Expo: five lessons broken into 45 short interactive steps, 100 quiz questions, and a 40-item timed mock exam that resumes where it stopped.',
+      'Designed ten hands-on shop missions, from assembling a PC to crimping network cables, where an unsafe action stops the run and explains the hazard.',
+      'Kept everything on the phone: lessons, audio, and fonts ship inside the APK, progress is saved in SQLite, and the release build has no internet permission.',
+    ],
+    liveUrl: 'https://techprep-css.vercel.app/',
+  },
+  {
+    slug: 'pixword-adventure',
+    title: 'PixWord Adventure',
+    category: 'Android game',
+    summary: 'A vocabulary game for Grade 12 students. Players swipe letters to fill crosswords, then learn each academic word’s meaning and answer questions about it across five worlds.',
+    role: 'Developer',
+    technologies: ['React Native', 'Expo', 'TypeScript', 'Next.js'],
+    image: '/images/projects/pixword.webp',
+    imageWidth: 1408,
+    imageHeight: 704,
+    imageAlt: 'The PixWord Adventure download page: the headline Every word opens a new world, beside three phones showing a crossword, a word meaning, and a quiz question',
+    contribution: [
+      'Built the game with React Native and Expo for Grade 12 General Academic Strand students at Camalig National High School: 50 academic words and 120 meaning questions across five worlds of five levels each.',
+      'Wrote the crossword and letter-wheel engine, with bonus words, hints, and a journal of the words each student has found.',
+      'Made it work offline without a timer, saved progress on the device, let students export their results for their teacher, and built the download site with Next.js.',
+    ],
+    liveUrl: 'https://pixword-adventure.vercel.app/',
+  },
+  {
+    slug: 'smart-r',
+    title: 'SMART-R',
+    category: 'Web application',
+    summary: 'The web application for SMART-R, a research project that finds the shortest safe routes for relief vehicles in flood-prone Camalig, Albay. It maps the routes found by the team’s Python model, with and without flooding.',
+    role: 'Web developer',
+    technologies: ['Node.js', 'Bootstrap', 'JavaScript'],
+    image: '/images/projects/smart-r.webp',
+    imageWidth: 1408,
+    imageHeight: 704,
+    imageAlt: 'The SMART-R route map: a relief trip drawn in green through the Camalig town centre, beside a list of route segments with distance and goods delivered',
+    contribution: [
+      'Built the web application for SMART-R, a student research project I coached. It won 1st place and Best Presenter at the Division Science and Technology Fair, then 2nd place at the regional fair.',
+      'Presented the routes from the team’s Python model, which combines Dijkstra’s algorithm and vehicle-routing optimization with flood-hazard maps: each relief trip by zone on a Leaflet map, with every segment’s distance, travel time, and goods delivered against each barangay’s demand.',
+      'Added a flood view with a Project NOAH flood-risk heatmap, the team’s QGIS maps of Camalig and Albay, and a PDF of the results for offline use, served with Node.js and Express.',
+    ],
   },
   {
     slug: 'bu-csm',
@@ -176,12 +250,11 @@ export interface ExperienceLink {
 export interface Experience {
   organization: string;
   location?: string;
+  /** The employer's base, distinct from where the role was performed. */
+  headquarters?: string;
   /** The whole time at the organization. */
   period: string;
-  /**
-   * First and last month as YYYY-MM, for the homepage career chart. Every software role needs
-   * `start`; leave `end` out while current. Roles outside the chart may leave both out.
-   */
+  /** First and last month as YYYY-MM; leave `end` out while current. */
   start?: string;
   end?: string;
   current?: boolean;
@@ -197,6 +270,7 @@ export const engineeringExperience: Experience[] = [
   {
     organization: 'XS Enterprises LLC',
     location: 'Remote',
+    headquarters: 'Irvine, California',
     period: 'Oct 2024–Present',
     start: '2024-10',
     current: true,

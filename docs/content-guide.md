@@ -6,9 +6,9 @@ Keep the homepage centered on Full-Stack Software Engineering. Use specific proj
 
 | Content | File |
 | --- | --- |
-| Name, professional title, location, social links, résumé URL | `src/data/portfolio.ts` → `profile` |
+| Name, professional title, location, email, social links, résumé URL | `src/data/portfolio.ts` → `profile` |
 | Projects and their modals | `src/data/portfolio.ts` → `projects` |
-| Sidebar tagline | `src/data/portfolio.ts` → `profile.tagline` |
+| Homepage tagline, under the introduction | `src/data/portfolio.ts` → `profile.tagline` |
 | Software roles | `src/data/portfolio.ts` → `engineeringExperience` |
 | Startups | `src/data/portfolio.ts` → `startupExperience` |
 | Teaching and support roles | `src/data/portfolio.ts` → `otherExperience` |
@@ -27,8 +27,8 @@ Keep the homepage centered on Full-Stack Software Engineering. Use specific proj
 
 Experience has its own page at `/experience/`, and the homepage lists the software roles in one line each. Software roles are in `engineeringExperience` and come first; your own ventures, such as hydroBot, are in `startupExperience` under Startups; teaching and support roles are in `otherExperience` and follow under their own heading. A current role in any list also appears in the homepage "At a glance" panel. All three lists are newest first and use the `Experience` interface in `portfolio.ts`:
 
-- `organization`, `location`, and `period`: the employer, where the work happened, and the whole time there.
-- `start` and `end`: the first and last month as `YYYY-MM`, matching `period`. The homepage career chart uses them. Leave `end` out for a current role.
+- `organization`, `location`, and `period`: the employer, where the work happened, and the whole time there. `headquarters` can state a company's base separately from your work location.
+- `start` and `end`: the first and last month as `YYYY-MM`, matching `period`. Leave `end` out for a current role.
 - `current`: set to `true` while the role is ongoing. The entry's dot on the timeline turns blue.
 - `roles`: newest first. One role shows as the entry title. Two or more also show as a short list with each role's employment type and dates, which is how a change of title inside one employer appears.
 - `highlights`: one to three sentences. Start each with what you built or did. Use only facts you can explain in an interview; do not add metrics you cannot back.
@@ -41,9 +41,10 @@ Each sidebar link opens its own page. To add a page, create it in `src/pages/`, 
 
 The homepage summarises the other pages, in this order:
 
-- **Introduction:** two sentences written in `src/pages/index.astro`.
+- **Introduction:** a short summary written in `src/pages/index.astro`, then `profile.tagline`.
+- **Company and figures:** the current software employer, years of experience, and project count.
 - **At a glance:** rows for each role marked `current`, the `homeStack` tools, education, and location. They are filled from the data, so they update when a role starts or ends.
-- **Career so far:** a chart with one bar per role in `engineeringExperience`. Each bar is placed from the role's `start` and `end` months; a role without `end` runs to today. The axis starts at the earliest role and ends at the month the site was last built.
+- **Career so far:** one row per role in `engineeringExperience`, showing the latest title's start year, the title, and the employer. The full-history link opens the Experience page.
 - **Recent projects:** the `featuredProjects`.
 - **Recognition:** your own results, then the first coaching highlight.
 
@@ -60,7 +61,7 @@ Each project appears as a photo on the Projects page and opens in a modal. The t
 - `image` and `imageAlt`: public asset URL and a useful description.
 - `imageWidth` and `imageHeight`: optional intrinsic dimensions when a cover differs from the retained screenshots.
 - `imageMobile`: optional 4:3 cover selected at viewport widths up to 600px. Current responsive covers use a 2:1 desktop composition and a 1448 × 1086 mobile composition.
-- `liveUrl`: optional real public project URL, shown as **Try it** in the modal. Omit it if there is no suitable destination; the action is omitted rather than replaced by a disabled link or filler text. hydroBot, BrownoutBaga, and BU CSM currently have public URLs.
+- `liveUrl`: optional real public project URL, shown as **Try it** in the modal. Omit it if there is no suitable destination; the action is omitted rather than replaced by a disabled link or filler text. hydroBot, BrownoutBaga, Hydro-PIN, TechPrep, PixWord Adventure, and BU CSM currently have public URLs.
 
 All projects use a balanced two-column desktop grid and one column on mobile. Put the projects you most want seen first in the data list. Clicking a card opens its native dialog; there are no individual project pages and no automatic redirects to external demos.
 
@@ -119,7 +120,7 @@ The published background is BS Information Technology (Cum Laude) at Bicol Unive
 
 Two years from July 2025 suggests July 2027. Confirm the actual contractual completion date before adding an end date or employment-availability statement. Keep employment status current; an earlier job listing alone does not establish that a role is still ongoing.
 
-The existing résumé has been retained at `public/Grado_Resume.pdf`. Review and replace its content before sending the portfolio to employers. Keep the filename to preserve existing download links, or change `profile.resume` when renaming it.
+The résumé is written in the Harvard format, without a photo, in `resume/resume.html`. Highlighted `[placeholders]` mark facts the site does not record; fill or delete them before sending it to employers. Render it with the command at the top of that file, then copy `resume/Grado_Resume.pdf` to `public/Grado_Resume.pdf`, which the site links. Keep that filename to preserve existing download links, or change `profile.resume` when renaming it.
 
 ## Check an update
 

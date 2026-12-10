@@ -5,6 +5,7 @@ import eduvote from '../assets/achievements/eduvote-2026.jpg';
 import hackForGovStage from '../assets/achievements/hackforgov-2023-stage.jpg';
 import hackForGovTeam from '../assets/achievements/hackforgov-2023-team.jpg';
 import hydroPin from '../assets/achievements/hydro-pin-2026.jpg';
+import hydroPinRegional from '../assets/achievements/hydro-pin-2026-regional.jpg';
 import roboZ2025 from '../assets/achievements/robo-z-2025.jpg';
 import roboZChampion from '../assets/achievements/robo-z-2026-champion.jpg';
 import roboZMentors from '../assets/achievements/robo-z-2026-mentors.jpg';
@@ -45,10 +46,9 @@ export const own: Achievement[] = [
       'Represented Bicol at the national finals in Manila, October 2023',
     ],
     role: 'Competitor, team of four',
-    summary: 'HackForGov is the national capture-the-flag competition run by the Department of Information and Communications Technology through CERT-PH, the Philippines’ computer emergency response team. Teams hunt for hidden “flags” inside deliberately vulnerable programs and websites, in challenges covering cryptography, web and network security, exploitation, investigation, and programming.',
+    summary: 'HackForGov is a national cybersecurity competition run by DICT and CERT-PH. Teams solve challenges in web security, cryptography, and digital forensics.',
     story: [
-      'I competed as Team Initiatex with my former classmates Benedick Binlayo, Gairus Niel Legaspi, and Menchie Belarmino, all of us fourth-year BS Information Technology students at Bicol University. We placed first among 10 teams from schools across the region, which sent us to the national finals in Manila on October 16, 2023.',
-      'The 2023 theme was “Build Cyber Champions: Stronger Nation through Cyber Awareness and Action.” The competition sets out to build cybersecurity skills among students and to find players to represent the Philippines in international capture-the-flag events.',
+      'I competed with Team Initiatex from Bicol University. We won the Bicol regional round against nine other teams and advanced to the national finals in Manila.',
     ],
     photos: [
       { src: hackForGovStage, alt: 'The four members of Team Initiatex on stage holding their plaques under a screen reading HackForGov Champion' },
@@ -69,12 +69,18 @@ export const own: Achievement[] = [
 export const research: Achievement[] = [
   {
     title: 'Hydro-PIN',
-    event: 'Mathematics and Computational Science, Division Science and Technology Fair',
+    event: 'Mathematics and Computational Science, individual category',
     date: '2026',
-    results: ['1st place'],
+    results: [
+      '1st place, Regional Science and Technology Fair',
+      '1st place, Division Science and Technology Fair',
+    ],
     role: 'Adult Sponsor',
     summary: 'A web map that estimates flood depth at any point in Camalig, Albay. Its estimates agreed 79% to 87% with Project NOAH flood-hazard maps.',
-    photos: [{ src: hydroPin, alt: 'Division Science and Technology Fair 2026 announcement: Mathematics and Computational Science, individual, 1st place' }],
+    photos: [
+      { src: hydroPinRegional, alt: 'The Hydro-PIN student researcher on the first-place podium at the Regional Science and Technology Fair with a medal and trophies, with two people on each side holding certificates' },
+      { src: hydroPin, alt: 'Division Science and Technology Fair 2026 announcement: Mathematics and Computational Science, individual, 1st place' },
+    ],
   },
   {
     title: 'EduVote',
@@ -176,7 +182,7 @@ export const personal: Highlight[] = [
 /** The coaching results shown on the homepage, newest first. */
 export const highlights: Highlight[] = [
   { date: 'October 2026', result: 'Champion', detail: 'Z-Puck Tri-Bot Hockey, Upper Division, at Robo Z: Philippine Robotics Innovation Cup.', role: 'Coach' },
-  { date: '2026', result: '1st place', detail: 'Hydro-PIN, a web map that estimates flood depth anywhere in Camalig. Division Science and Technology Fair.', role: 'Adult Sponsor' },
+  { date: '2026', result: '1st place', detail: 'Hydro-PIN, a web map that estimates flood depth anywhere in Camalig. Regional Science and Technology Fair, after 1st place at the division fair.', role: 'Adult Sponsor' },
   { date: '2026', result: '2nd place', detail: 'RoboSoccer, Division Science and Technology Fair.', role: 'Coach' },
   { date: '2025', result: '1st place and Best Presenter', detail: 'SMART-R, a Python tool that routes relief vehicles around floods. It went on to 2nd place at the regional fair.', role: 'Coach and Adult Sponsor' },
 ];

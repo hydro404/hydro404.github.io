@@ -1,6 +1,6 @@
 # Luis Anthony Grado — Portfolio
 
-A Full-Stack Software Engineer portfolio built with Astro 7 and TypeScript. It has five pages: a summary homepage, then Experience, Projects, Tech stack, and Achievements. A sidebar holds the portrait, name, a link to each page, contact links, and a Light, Dark, or Auto appearance switch whose choice is kept in the browser; the name leads back to the homepage. The sidebar stays in place on wide screens and becomes a top bar with a full-screen menu below 960px. The homepage is a summary: a short introduction, an "At a glance" panel, a chart of the software roles over time, two recent projects, and the top results, each with a link to the full page. On the Projects page, project photos open native dialogs rather than separate pages. The interface is black and white, with one blue accent for the check beside the name. Photos and technology logos keep their own colours. Achievement photos open full screen in a photo viewer. The site generates static files for GitHub Pages.
+A Full-Stack Software Engineer portfolio built with Astro 7 and TypeScript. It has five pages: a summary homepage, then Experience, Projects, Tech stack, and Achievements. A sidebar holds the portrait, name, a link to each page, contact links, and a Light, Dark, or Auto appearance switch whose choice is kept in the browser; the name leads back to the homepage. The sidebar stays in place on wide screens and becomes a top bar with a full-screen menu below 960px. The homepage is a summary: a short introduction, current company and figures, an "At a glance" panel, a compact list of software roles, recent projects, recognition, and a GitHub contribution calendar for the last year. On the Projects page, project photos open native dialogs rather than separate pages. The interface is black and white, with one blue accent for the check beside the name. Photos and technology logos keep their own colours. Achievement photos open full screen in a photo viewer. The site generates static files for GitHub Pages.
 
 ## Local development
 
@@ -26,14 +26,14 @@ For the optional browser checks, install Python Playwright (`python -m pip insta
 
 ## Content
 
-- `src/data/portfolio.ts`: profile links and tagline, project records, the featured projects on the homepage, the two experience lists (with the months the career chart uses), and education.
+- `src/data/portfolio.ts`: profile links and tagline, project records, featured projects, experience records, and education.
 - `src/data/achievements.ts`: my own results, student research and robotics results with their photos, and the homepage coaching highlights.
 - `src/data/technologies.ts`: typed labels, local logo paths, the grouped tech stack, the short homepage list, and display filtering.
 - `src/components/TechBadges.astro`: shared labeled technology presentation.
 - `src/components/ExperienceEntry.astro`: one employer on the experience timeline.
 - `src/components/AwardRow.astro`: one dated result, used on both pages.
 - `src/layouts/SiteLayout.astro`: the sidebar, section links, and footer.
-- `src/pages/index.astro`: the homepage introduction, "At a glance" panel, career chart, and previews.
+- `src/pages/index.astro`: the homepage introduction, current company, figures, "At a glance" panel, career list, and previews.
 - `src/pages/experience.astro`, `projects.astro`, `tech-stack.astro`: one page per sidebar link.
 - `src/pages/achievements.astro`: the Achievements page.
 - `src/assets/achievements/`: achievement photos, resized at build time.

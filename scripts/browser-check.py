@@ -21,8 +21,8 @@ artifacts = Path(args.artifacts)
 artifacts.mkdir(parents=True, exist_ok=True)
 routes = ['/', '/experience/', '/projects/', '/tech-stack/', '/achievements/', '/404/']
 widths = [320, 390, 640, 768, 1024, 1440]
-slugs = ['hydrobot', 'brownout-baga', 'bu-csm', 'pasubli', 'java-pos', 'nadira', 'bu-e-receipt', 'curio-4502']
-live_urls = {'hydrobot': 'https://hydrobot.shop', 'brownout-baga': 'https://brownoutbaga.online', 'bu-csm': 'https://survey.bicol-u.edu.ph'}
+slugs = ['hydrobot', 'brownout-baga', 'hydro-pin', 'techprep', 'pixword-adventure', 'smart-r', 'bu-csm', 'pasubli', 'java-pos', 'nadira', 'bu-e-receipt', 'curio-4502']
+live_urls = {'hydrobot': 'https://hydrobot.shop', 'brownout-baga': 'https://brownoutbaga.online', 'hydro-pin': 'https://hydro-pin.vercel.app/', 'techprep': 'https://techprep-css.vercel.app/', 'pixword-adventure': 'https://pixword-adventure.vercel.app/', 'bu-csm': 'https://survey.bicol-u.edu.ph'}
 home_stack = [
     'TypeScript', 'Python', 'Java', 'VB.NET',
     'React', 'Vue', 'Next.js', 'Astro', 'Tailwind CSS',
@@ -48,6 +48,7 @@ def wait_images(page, selector):
     page.wait_for_function('(selector) => [...document.querySelectorAll(selector)].every(image => image.complete)', arg=selector)
     broken = page.locator(selector).evaluate_all('(images) => images.filter(image => image.naturalWidth === 0).map(image => image.src)')
     assert not broken, f'Broken images at {page.url}: {broken}'
+    page.locator(selector).evaluate_all('(images) => Promise.all(images.map(image => image.decode()))')
 
 
 def wait_modal(page, slug):
@@ -118,13 +119,20 @@ with sync_playwright() as p:
                 assert page.locator('.sidebar .portrait').is_visible(), 'The homepage always shows the portrait'
                 assert page.locator('[data-summary="glance"] > div').count() == 6, 'Three current roles, then tools, education, and location'
                 assert page.locator('[data-summary="glance"] [data-technology]').count() == 6
-                assert page.locator('.career-rows > li').count() == 5, 'The career chart has one row per software role'
-                bars = page.locator('.career-bar').evaluate_all('(bars) => bars.map(bar => { const track = bar.parentElement.getBoundingClientRect(); const box = bar.getBoundingClientRect(); return box.left >= track.left - 1 && box.right <= track.right + 1 && box.width >= 8; })')
-                assert all(bars), 'Every career bar sits inside its track'
-                assert page.locator('.career-bar.is-current').count() == 1
+                assert page.locator('.career-list > li').count() == 5, 'The career list has one row per software employer'
+                assert page.locator('.career-list > li').first.locator('.career-company').inner_text() == 'XS Enterprises LLC'
+                assert page.locator('.proof-company img').evaluate('(image) => image.complete && image.naturalWidth > 0'), 'XS Enterprises logo should load'
+                assert 'Irvine, California' in page.locator('.proof-company').inner_text()
+                assert page.locator('.proof-figures').inner_text().splitlines()[0] == '4+'
+                assert '12+' in page.locator('.proof-figures').inner_text()
+                assert 'BrownoutBaga' not in page.locator('.proof-figures').inner_text()
+                if width in (320, 390):
+                    page.wait_for_function('document.querySelector("[data-github-total]")?.textContent?.includes("in the last year")')
+                    assert page.locator('.github-calendar-scroll').evaluate('(element) => element.scrollWidth <= element.clientWidth + 1'), 'GitHub calendar should fit on mobile without scrolling'
+                assert page.locator('[data-github-period]').count() == 0
                 assert page.locator('.project-card').count() == 2, 'The homepage shows two featured projects'
                 assert page.locator('[data-summary="achievements"] > li').count() == 3
-                links = page.locator('main .row-link, main .more-link').evaluate_all('(links) => links.map(link => link.getAttribute("href"))')
+                links = page.locator('main .row-link, main .career-heading a, main .more-link').evaluate_all('(links) => links.map(link => link.getAttribute("href"))')
                 assert links == ['/tech-stack/', '/experience/', '/projects/', '/achievements/']
                 assert page.locator('dialog').count() == 0, 'Project dialogs live on the Projects page'
             if route == '/experience/':
@@ -145,10 +153,12 @@ with sync_playwright() as p:
             if route == '/achievements/':
                 assert page.locator('.achievement').count() == 11
                 assert page.locator('#personal .achievement').count() == 2, 'My own results come first, with photos'
-                assert page.locator('a[data-lightbox]').count() == 12, 'Every achievement photo opens in the viewer'
+                assert page.locator('a[data-lightbox]').count() == 13, 'Every achievement photo opens in the viewer'
                 for entry in page.locator('.achievement').all():
                     assert entry.locator('img').count() >= 1, 'Every achievement needs a photo'
                     assert entry.locator('.achievement-results li').count() >= 1
+                    heights = entry.locator('.achievement-photo').evaluate_all('(links) => links.map(link => link.getBoundingClientRect().height)')
+                    assert max(heights) - min(heights) < 2, 'Photos in one entry share a row and a height'
                 if width == 390:
                     page.screenshot(path=str(artifacts / 'achievements-mobile.png'), full_page=True)
             if width == 1440 and route != '/404/':
@@ -167,9 +177,9 @@ with sync_playwright() as p:
     thumbs.nth(0).click()
     page.wait_for_function('document.querySelector("dialog.lightbox").open')
     page.wait_for_function('(() => { const image = document.querySelector(".lightbox-image"); return image.complete && image.naturalWidth > 0; })()')
-    assert viewer.locator('.lightbox-count').inner_text() == '1 of 12'
+    assert viewer.locator('.lightbox-count').inner_text() == '1 of 13'
     page.keyboard.press('ArrowRight')
-    assert viewer.locator('.lightbox-count').inner_text() == '2 of 12'
+    assert viewer.locator('.lightbox-count').inner_text() == '2 of 13'
     page.keyboard.press('Escape')
     page.wait_for_function('!document.querySelector("dialog.lightbox").open')
     assert thumbs.nth(1).evaluate('(link) => link === document.activeElement'), 'Closing the viewer returns to the photo last shown'
@@ -213,12 +223,12 @@ with sync_playwright() as p:
     page.wait_for_function('location.pathname === "/experience/" && document.querySelector(".xp")')
     assert not page.locator('dialog[open]').count()
     page.locator('.wordmark:visible').first.click()
-    page.wait_for_function('location.pathname === "/" && document.querySelector(".career")')
+    page.wait_for_function('location.pathname === "/" && document.querySelector(".career-list")')
     assert page.locator('#site-nav a[aria-current]').count() == 0, 'No sidebar link is current on the homepage'
     page.locator('.more-link', has_text='See every result').click()
     page.wait_for_function('location.pathname === "/achievements/" && document.querySelector(".achievement")')
     page.locator('.wordmark:visible').first.click()
-    page.wait_for_function('location.pathname === "/" && document.querySelector(".career")')
+    page.wait_for_function('location.pathname === "/" && document.querySelector(".career-list")')
     assert page.evaluate('window.__sameDocument === true')
 
     # The appearance switch changes the theme, and the choice survives a reload and a route change.
@@ -226,7 +236,8 @@ with sync_playwright() as p:
     page.locator('[data-theme-set="dark"]').click()
     assert page.evaluate('document.documentElement.dataset.theme') == 'dark'
     assert page.evaluate('getComputedStyle(document.body).backgroundColor') in ('rgba(0, 0, 0, 0)', 'rgb(0, 0, 0)')
-    assert page.evaluate('getComputedStyle(document.documentElement).backgroundColor') == 'rgb(0, 0, 0)', 'Dark theme uses a black page'
+    page.wait_for_function('getComputedStyle(document.documentElement).backgroundColor === "rgb(0, 0, 0)"')
+    assert not page.evaluate('document.documentElement.classList.contains("is-theme-transition")'), 'Reduced motion should skip the theme animation'
     page.reload()
     page.wait_for_load_state('networkidle')
     assert page.evaluate('document.documentElement.dataset.theme') == 'dark', 'Theme choice should survive a reload'
@@ -235,7 +246,7 @@ with sync_playwright() as p:
     page.wait_for_function('location.pathname === "/achievements/"')
     assert page.evaluate('document.documentElement.dataset.theme') == 'dark', 'Theme choice should survive a route change'
     page.locator('[data-theme-set="light"]').click()
-    assert page.evaluate('getComputedStyle(document.documentElement).backgroundColor') == 'rgb(255, 255, 255)'
+    page.wait_for_function('getComputedStyle(document.documentElement).backgroundColor === "rgb(255, 255, 255)"')
     page.locator('[data-theme-set="auto"]').click()
     assert page.evaluate('document.documentElement.dataset.themeChoice') == 'auto'
 
@@ -348,6 +359,22 @@ with sync_playwright() as p:
     wait_closed(normal_page)
     normal_page.wait_for_function('!location.hash')
     assert_focus(normal_page, 'bu-csm')
+    visit(normal_page, '/')
+    normal_page.evaluate('''() => {
+        window.__themeTransitionCount = 0;
+        const original = document.startViewTransition.bind(document);
+        document.startViewTransition = (update) => {
+            window.__themeTransitionCount++;
+            return original(update);
+        };
+    }''')
+    normal_page.locator('[data-theme-set="dark"]').click()
+    normal_page.wait_for_function('document.documentElement.dataset.theme === "dark"')
+    assert normal_page.evaluate('window.__themeTransitionCount') == 1, 'Dark mode should animate'
+    normal_page.wait_for_function('!document.documentElement.classList.contains("is-theme-transition")')
+    normal_page.locator('[data-theme-set="light"]').click()
+    normal_page.wait_for_function('document.documentElement.dataset.theme === "light"')
+    assert normal_page.evaluate('window.__themeTransitionCount') == 2, 'Light mode should animate'
     normal.close()
 
     nojs = browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844})
@@ -368,4 +395,4 @@ with sync_playwright() as p:
 
 (artifacts / 'results.json').write_text(json.dumps({'routes': len(routes), 'widths': widths, 'projects': len(slugs), 'issues': issues}, indent=2), encoding='utf-8')
 assert not issues, '\n'.join(issues)
-print('PASS: six responsive pages, sidebar and page highlight, achievement photo viewer, light and dark themes, experience entries, labeled local logos, achievements with photos, eight modals, direct links/history, focus and scroll restoration, modified clicks, résumé, motion preferences, and no-JS fallback.')
+print('PASS: six responsive pages, sidebar and page highlight, achievement photo viewer, light and dark themes, experience entries, labeled local logos, achievements with photos, twelve modals, direct links/history, focus and scroll restoration, modified clicks, résumé, motion preferences, and no-JS fallback.')
